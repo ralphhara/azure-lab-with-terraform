@@ -147,6 +147,37 @@ windows_vm = {
 }
 ```
 
+## Mounting the Azure File Share
+
+Terraform creates the Azure Storage Account and the `fileshare01` Azure File Share. However, the file share still needs to be mounted manually inside the virtual machines after deployment.
+
+The Azure Portal provides the connection commands for each operating system:
+
+1. Open the **Storage Account** in the Azure Portal.
+2. Go to **Data storage > File shares**.
+3. Select `fileshare01`.
+4. Select **Connect**.
+5. Choose the appropriate operating system and follow the provided instructions.
+
+### Windows
+
+Choose a drive letter and copy the generated PowerShell command.
+
+After running the command inside the Windows VM, the Azure File Share will be available as a mapped network drive.
+
+### Linux
+
+Copy and run the generated commands inside the Linux VM.
+
+The commands will install the required CIFS utilities if necessary, create a mount point, and mount the Azure File Share.
+
+### Validation
+
+After mounting the share on both virtual machines, create a test file from one VM and verify that it is accessible from the other VM.
+
+This confirms that both the Windows and Linux VMs can access the same Azure File Share.
+
+
 ## Destroying the Lab
 
 When the environment is no longer needed:
